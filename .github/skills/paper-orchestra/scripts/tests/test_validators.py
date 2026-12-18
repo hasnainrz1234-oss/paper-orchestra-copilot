@@ -7,7 +7,22 @@ import unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent
-EXAMPLE = SCRIPTS.parent.parent.parent.parent / "examples" / "ketchupnet-mini"
+SKILL_DIR = SCRIPTS.parent
+
+
+def _find_example():
+    """Locate the worked example in repo layout or standalone-skill layout."""
+    candidates = [SKILL_DIR / "examples" / "ketchupnet-mini"]  # bundled layout
+    if len(SKILL_DIR.parents) > 2:  # repo layout (.github/skills/<name>)
+        candidates.insert(0, SKILL_DIR.parents[2] / "examples" / "ketchupnet-mini")
+    for cand in candidates:
+        if (cand / "outline.json").exists() and (cand / "latex_writeup/paper.tex").exists():
+            return cand
+    return None
+
+
+EXAMPLE = _find_example()
+OUTLINE_FIXTURE = SKILL_DIR / "assets" / "example-outline.json"
 
 
 def run(script, *argv):
@@ -16,6 +31,8 @@ def run(script, *argv):
     return proc.returncode, proc.stdout + proc.stderr
 
 
+@unittest.skipUnless(EXAMPLE is not None,
+                     "worked example not bundled in this layout (repo checkout has it)")
 class TestExampleProject(unittest.TestCase):
     def test_good_outline_passes(self):
         code, out = run("validate_outline.py", str(EXAMPLE / "outline.json"),
@@ -61,7 +78,7 @@ class TestExampleProject(unittest.TestCase):
 
 class TestOutlineEdgeCases(unittest.TestCase):
     def _outline(self, tmp, mutate):
-        data = json.loads((EXAMPLE / "outline.json").read_text())
+        data = json.loads(OUTLINE_FIXTURE.read_text())
         mutate(data)
         path = Path(tmp) / "outline.json"
         path.write_text(json.dumps(data))

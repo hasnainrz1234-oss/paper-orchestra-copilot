@@ -26,3 +26,8 @@ First release.
 - Evals: RED baseline record, eight pressure scenarios, grading rubric, deterministic checker. 24 unit tests.
 - Installers for Windows (PowerShell) and POSIX shells, personal and project scope, with learning-store preservation.
 - Worked example (`examples/ketchupnet-mini`) with a passing manuscript and a deliberately failing one that demonstrates every gate.
+
+## 1.0.2 (2026-12-18)
+
+- Skill now also lives at `skills/paper-orchestra/` so plain `gh skill install` discovers it without `--allow-hidden-dirs`. Both locations are kept byte-identical.
+- Tests pass in standalone installs: example-project tests skip cleanly when the worked example is not bundled, and outline edge cases use the bundled fixture.

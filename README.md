@@ -14,6 +14,14 @@ It runs the PaperOrchestra pipeline natively inside Copilot: outline, verified l
 
 ## Install
 
+Fastest, with GitHub CLI 2.90+:
+
+```bash
+gh skill install hasnainrz1234-oss/paper-orchestra-copilot paper-orchestra
+```
+
+The skill ships at both `skills/paper-orchestra/` (for `gh skill`) and `.github/skills/paper-orchestra/` (Copilot project layout); the two copies are byte-identical. Or use the installers below.
+
 ### Personal (all your projects)
 
 Windows (PowerShell):
