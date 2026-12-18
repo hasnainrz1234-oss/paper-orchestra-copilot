@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.learning-preserve-tmp/
+scorecard.json
+scorecard.md
+claim_ledger.json

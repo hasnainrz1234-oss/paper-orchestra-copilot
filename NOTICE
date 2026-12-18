@@ -1,0 +1,22 @@
+PaperOrchestra for GitHub Copilot
+Copyright 2026 Ahsan Riaz (skill packaging, scripts, and learning system)
+
+This product includes an adaptation of PaperOrchestra, a multi-agent
+framework for automated AI research paper writing by Yiwen Song, Yale Song,
+Tomas Pfister, and Jinsung Yoon (Google Cloud AI Research), available at
+https://github.com/google-research/paper-orchestra under the Apache License,
+Version 2.0. The pipeline design (outline, literature review, section
+writing, content refinement, and plotting agents), the no-leakage and
+citation-integrity rules, the reviewer rubric, and the CVPR 2025 / ICLR 2025
+venue constraints are adapted from that work. All skill instructions,
+validator scripts, schemas, evals, and the self-learning system in this
+package are original to this distribution.
+
+Upstream citation:
+  Song, Y., Song, Y., Pfister, T., & Yoon, J. (2026). PaperOrchestra:
+  A Multi-Agent Framework for Automated AI Research Paper Writing.
+  arXiv preprint arXiv:2604.05018.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.txt.
+This is not an officially supported Google product, and this skill is not
+affiliated with or endorsed by Google.

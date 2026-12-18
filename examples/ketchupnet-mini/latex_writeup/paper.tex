@@ -1,0 +1,53 @@
+\documentclass[10pt]{article}
+\usepackage[capitalize]{cleveref}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\title{KetchupNet: Predicting Ketchup Sensory Scores from Colour and Chemistry}
+\author{Anonymous Authors}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose KetchupNet, a model that predicts ketchup sensory scores from colour and chemical measurements. On a test set of 20 commercial samples, KetchupNet achieved an MAE of 0.42, compared with 0.55 for a PLSR baseline.
+\end{abstract}
+
+\section{Introduction}
+Predicting sensory quality from measurable product properties could make quality screening faster and more consistent. Foundational work established instrument-based sensory prediction \cite{Smith2020Sensory}. We propose KetchupNet, which predicts sensory scores from colour and chemistry measurements, and evaluate it against a chemometric baseline under one protocol.
+
+\section{Related Work}
+Chemometric regression, including PLSR for food quality prediction \cite{Lee2022PLSR}, provides the standard baseline for instrumental sensory prediction. Learned models aim to capture interactions that linear latent-variable methods treat separately. Our evaluation compares KetchupNet with PLSR on the same samples; no other baselines were run.
+
+\section{Method}
+KetchupNet takes colour measurements and chemical measurements of each sample as inputs and predicts its sensory score. The PLSR baseline follows the configuration recorded in the experimental log.
+
+\section{Experiments}
+\Cref{tab:main} and \cref{fig:mae} report the main comparison. KetchupNet obtained an MAE of 0.42 on the 20-sample test set, whereas PLSR obtained an MAE of 0.55. This is an absolute MAE reduction of 0.13, a 23.6\% relative reduction. Latency was not measured, and no additional baselines were evaluated.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+Method & MAE \\
+\midrule
+KetchupNet & 0.42 \\
+PLSR & 0.55 \\
+\bottomrule
+\end{tabular}
+\caption{Main results on the 20-sample test set. Lower MAE is better.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fig_mae_comparison.pdf}
+\caption{MAE comparison between KetchupNet and PLSR.}
+\label{fig:mae}
+\end{figure}
+
+\section{Conclusion}
+KetchupNet achieved lower MAE than the PLSR baseline on the tested commercial samples. Measuring latency and evaluating additional baselines are future work.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
